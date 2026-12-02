@@ -73,6 +73,13 @@
       border-radius: 6px;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .version-tag {
       font-size: 0.85rem;
       color: var(--muted);
@@ -80,6 +87,24 @@
       padding: 6px 12px;
       border-radius: 99px;
       border: 1px solid var(--border);
+    }
+
+    .lang-select {
+      background: var(--surface-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .lang-select:hover,
+    .lang-select:focus {
+      border-color: var(--primary);
     }
 
     /* Hero */
@@ -182,7 +207,6 @@
       transition: filter 0.3s ease, transform 0.3s ease;
     }
 
-    /* Desfoque ativo por padrão (mantém textos por cima 100% nítidos) */
     .screenshots-grid.blurred .shot-card img {
       filter: blur(12px);
       transform: scale(1.08);
@@ -433,18 +457,25 @@
         Adult<span>TV</span>
         <span class="badge-18">+18</span>
       </div>
-      <div class="version-tag" id="versionTag">Versão 2.0 • Android TV, Fire Stick, Celulares & TV Box</div>
+      <div class="header-actions">
+        <div class="version-tag" id="versionTag" data-i18n="versionTag">Versão 2.0 • Android TV, Fire Stick, Celulares & TV Box</div>
+        <select class="lang-select" id="langSelect" aria-label="Idioma / Language" onchange="mudarIdioma(this.value)">
+          <option value="pt">🇧🇷 Português</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="es">🇪🇸 Español</option>
+        </select>
+      </div>
     </header>
 
     <section class="hero">
-      <div class="hero-pill">⚡ Leve, Rápido e Atualizado Automaticamente</div>
-      <h1>O Melhor do Entretenimento Adulto na sua <strong>TV Box e Celular</strong></h1>
-      <p>Interface otimizada para controle remoto (D-Pad) e telas touch. Catálogo atualizado em tempo real, conteúdo exclusivo e reprodução instantânea em HD.</p>
+      <div class="hero-pill" data-i18n="heroPill">⚡ Leve, Rápido e Atualizado Automaticamente</div>
+      <h1 data-i18n="heroTitle">O Melhor do Entretenimento Adulto na sua <strong>TV Box e Celular</strong></h1>
+      <p data-i18n="heroDesc">Interface otimizada para controle remoto (D-Pad) e telas touch. Catálogo atualizado em tempo real, conteúdo exclusivo e reprodução instantânea em HD.</p>
 
       <!-- Galeria com as 3 Imagens do App -->
       <div class="gallery-wrapper">
         <div class="gallery-toolbar">
-          <span class="gallery-title">📸 Interface do Aplicativo</span>
+          <span class="gallery-title" data-i18n="galleryTitle">📸 Interface do Aplicativo</span>
           <button type="button" class="btn-blur-toggle" id="btnToggleBlur" onclick="alternarDesfoque()">
             👁️ Revelar Prévia (+18)
           </button>
@@ -455,9 +486,9 @@
           <div class="shot-card" onclick="alternarDesfoque()">
             <img id="imgPrint1" src="print1.png" alt="Tela Inicial AdultTV" />
             <div class="shot-overlay">
-              <span class="shot-badge">TV Box & Mobile</span>
-              <h3>Catálogo Completo</h3>
-              <span>Navegação rápida por categorias</span>
+              <span class="shot-badge" data-i18n="shot1Badge">TV Box & Mobile</span>
+              <h3 data-i18n="shot1Title">Catálogo Completo</h3>
+              <span data-i18n="shot1Desc">Navegação rápida por categorias</span>
             </div>
           </div>
 
@@ -465,9 +496,9 @@
           <div class="shot-card" onclick="alternarDesfoque()">
             <img id="imgPrint2" src="print2.png" alt="Área Exclusiva AdultTV" />
             <div class="shot-overlay">
-              <span class="shot-badge">Atualizado</span>
-              <h3>Conteúdo Exclusivo</h3>
-              <span>Novos vídeos adicionados diariamente</span>
+              <span class="shot-badge" data-i18n="shot2Badge">Atualizado</span>
+              <h3 data-i18n="shot2Title">Conteúdo Exclusivo</h3>
+              <span data-i18n="shot2Desc">Novos vídeos adicionados diariamente</span>
             </div>
           </div>
 
@@ -475,9 +506,9 @@
           <div class="shot-card" onclick="alternarDesfoque()">
             <img id="imgPrint3" src="print3.png" alt="Player HD AdultTV" />
             <div class="shot-overlay">
-              <span class="shot-badge">Player Rápido</span>
-              <h3>Reprodução em HD</h3>
-              <span>Compatível com controle D-Pad e touch</span>
+              <span class="shot-badge" data-i18n="shot3Badge">Player Rápido</span>
+              <h3 data-i18n="shot3Title">Reprodução em HD</h3>
+              <span data-i18n="shot3Desc">Compatível com controle D-Pad e touch</span>
             </div>
           </div>
         </div>
@@ -486,68 +517,68 @@
       <div class="download-grid">
         <!-- Card 1: Downloader TV Box -->
         <div class="dl-card featured">
-          <h2>📺 Instalar na TV Box / Fire TV</h2>
-          <p>Use o aplicativo <strong>Downloader</strong> (AFTVnews) e digite o código oficial abaixo:</p>
+          <h2 data-i18n="dlBoxTitle">📺 Instalar na TV Box / Fire TV</h2>
+          <p data-i18n="dlBoxDesc">Use o aplicativo <strong>Downloader</strong> (AFTVnews) e digite o código oficial abaixo:</p>
           <div class="code-box">
             <span class="code-number" id="downloaderCode">6401956</span>
           </div>
-          <button class="btn btn-secondary" onclick="copiarCodigo()">📋 Copiar Código Downloader</button>
+          <button class="btn btn-secondary" onclick="copiarCodigo()" data-i18n="btnCopy">📋 Copiar Código Downloader</button>
         </div>
 
         <!-- Card 2: Download Direto APK -->
         <div class="dl-card">
-          <h2>📱 Download Direto (APK)</h2>
-          <p>Ideal para instalar diretamente no celular Android ou baixar pelo navegador da TV Box:</p>
+          <h2 data-i18n="dlApkTitle">📱 Download Direto (APK)</h2>
+          <p data-i18n="dlApkDesc">Ideal para instalar diretamente no celular Android ou baixar pelo navegador da TV Box:</p>
           <div style="margin: 22px 0;">
-            <a id="btnDownloadApk" href="#" class="btn btn-primary">⬇️ Baixar App Oficial (.APK)</a>
+            <a id="btnDownloadApk" href="#" class="btn btn-primary" data-i18n="btnApk">⬇️ Baixar App Oficial (.APK)</a>
           </div>
-          <small style="color: var(--muted);">Compatível com Android 7.0 ou superior</small>
+          <small style="color: var(--muted);" data-i18n="apkCompat">Compatível com Android 7.0 ou superior</small>
         </div>
       </div>
     </section>
 
     <section class="features">
       <div class="feat">
-        <h3>🚀 Ultra Leve</h3>
-        <p>Desenvolvido nativamente para rodar liso até em TV Boxes com 1GB ou 2GB de RAM.</p>
+        <h3 data-i18n="feat1Title">🚀 Ultra Leve</h3>
+        <p data-i18n="feat1Desc">Desenvolvido nativamente para rodar liso até em TV Boxes com 1GB ou 2GB de RAM.</p>
       </div>
       <div class="feat">
-        <h3>🎮 Controle Total</h3>
-        <p>Navegação 100% adaptada para controle remoto de TV Box, Mi Stick e Fire TV.</p>
+        <h3 data-i18n="feat2Title">🎮 Controle Total</h3>
+        <p data-i18n="feat2Desc">Navegação 100% adaptada para controle remoto de TV Box, Mi Stick e Fire TV.</p>
       </div>
       <div class="feat">
-        <h3>🔥 Conteúdo Exclusivo</h3>
-        <p>Dezenas de fontes atualizadas diariamente e área exclusiva de vídeos selecionados.</p>
+        <h3 data-i18n="feat3Title">🔥 Conteúdo Exclusivo</h3>
+        <p data-i18n="feat3Desc">Dezenas de fontes atualizadas diariamente e área exclusiva de vídeos selecionados.</p>
       </div>
       <div class="feat">
-        <h3>👑 Modo VIP Sem Anúncios</h3>
-        <p>Assista de graça ou ative um código VIP para liberar reprodução instantânea sem pausas.</p>
+        <h3 data-i18n="feat4Title">👑 Modo VIP Sem Anúncios</h3>
+        <p data-i18n="feat4Desc">Assista de graça ou ative um código VIP para liberar reprodução instantânea sem pausas.</p>
       </div>
     </section>
 
     <section class="tutorial">
-      <h2>Como Instalar na Sua TV Box ou Fire TV</h2>
+      <h2 data-i18n="tutTitle">Como Instalar na Sua TV Box ou Fire TV</h2>
       <div class="steps">
         <div class="step">
           <div class="step-num">1</div>
-          <h4>Baixe o App Downloader</h4>
-          <p>Abra a Play Store ou Amazon Appstore na sua TV e instale o aplicativo gratuito <strong>Downloader by AFTVnews</strong>.</p>
+          <h4 data-i18n="step1Title">Baixe o App Downloader</h4>
+          <p data-i18n="step1Desc">Abra a Play Store ou Amazon Appstore na sua TV e instale o aplicativo gratuito <strong>Downloader by AFTVnews</strong>.</p>
         </div>
         <div class="step">
           <div class="step-num">2</div>
-          <h4>Digite o Código Oficial</h4>
-          <p>Abra o Downloader, clique no campo de endereço/código, digite <strong id="stepCode">6401956</strong> e aperte <strong>Go</strong>.</p>
+          <h4 data-i18n="step2Title">Digite o Código Oficial</h4>
+          <p id="step2Desc">Abra o Downloader, clique no campo de endereço/código, digite <strong id="stepCode">6401956</strong> e aperte <strong>Go</strong>.</p>
         </div>
         <div class="step">
           <div class="step-num">3</div>
-          <h4>Instale e Aproveite</h4>
-          <p>Aguarde o download concluir, clique em <strong>Instalar</strong> (permita fontes desconhecidas se solicitado) e abra o AdultTV.</p>
+          <h4 data-i18n="step3Title">Instale e Aproveite</h4>
+          <p data-i18n="step3Desc">Aguarde o download concluir, clique em <strong>Instalar</strong> (permita fontes desconhecidas se solicitado) e abra o AdultTV.</p>
         </div>
       </div>
     </section>
 
     <footer>
-      <p>AdultTV © 2026 • Todos os direitos reservados. Conteúdo destinado exclusivamente a maiores de 18 anos.</p>
+      <p data-i18n="footerText">AdultTV © 2026 • Todos os direitos reservados. Conteúdo destinado exclusivamente a maiores de 18 anos.</p>
     </footer>
   </div>
 
@@ -557,29 +588,189 @@
     // Configurações gerais
     const APK_URL = "https://github.com/danrleyzeroum/autoupdt/releases/download/2.0.0/app-release.apk";
     const DOWNLOADER_CODE = "6401956";
-    const VERSAO = "Versão 2.0 • Android TV, Fire Stick, Celulares & TV Box";
 
-    // Caminhos das 3 imagens (pode usar arquivo local na mesma pasta do index.html ou link raw do GitHub)
+    // Caminhos das 3 imagens
     const IMAGENS_APP = [
       "print1.png",
       "print2.png",
       "print3.png"
     ];
 
+    const TRADUCOES = {
+      pt: {
+        htmlLang: "pt-BR",
+        pageTitle: "AdultTV • Streaming Oficial para TV Box & Android",
+        versionTag: "Versão 2.0 • Android TV, Fire Stick, Celulares & TV Box",
+        heroPill: "⚡ Leve, Rápido e Atualizado Automaticamente",
+        heroTitle: "O Melhor do Entretenimento Adulto na sua <strong>TV Box e Celular</strong>",
+        heroDesc: "Interface otimizada para controle remoto (D-Pad) e telas touch. Catálogo atualizado em tempo real, conteúdo exclusivo e reprodução instantânea em HD.",
+        galleryTitle: "📸 Interface do Aplicativo",
+        revealBtn: "👁️ Revelar Prévia (+18)",
+        hideBtn: "🙈 Ocultar Prévia (+18)",
+        shot1Badge: "TV Box & Mobile",
+        shot1Title: "Catálogo Completo",
+        shot1Desc: "Navegação rápida por categorias",
+        shot2Badge: "Atualizado",
+        shot2Title: "Conteúdo Exclusivo",
+        shot2Desc: "Novos vídeos adicionados diariamente",
+        shot3Badge: "Player Rápido",
+        shot3Title: "Reprodução em HD",
+        shot3Desc: "Compatível com controle D-Pad e touch",
+        dlBoxTitle: "📺 Instalar na TV Box / Fire TV",
+        dlBoxDesc: "Use o aplicativo <strong>Downloader</strong> (AFTVnews) e digite o código oficial abaixo:",
+        btnCopy: "📋 Copiar Código Downloader",
+        dlApkTitle: "📱 Download Direto (APK)",
+        dlApkDesc: "Ideal para instalar diretamente no celular Android ou baixar pelo navegador da TV Box:",
+        btnApk: "⬇️ Baixar App Oficial (.APK)",
+        apkCompat: "Compatível com Android 7.0 ou superior",
+        feat1Title: "🚀 Ultra Leve",
+        feat1Desc: "Desenvolvido nativamente para rodar liso até em TV Boxes com 1GB ou 2GB de RAM.",
+        feat2Title: "🎮 Controle Total",
+        feat2Desc: "Navegação 100% adaptada para controle remoto de TV Box, Mi Stick e Fire TV.",
+        feat3Title: "🔥 Conteúdo Exclusivo",
+        feat3Desc: "Dezenas de fontes atualizadas diariamente e área exclusiva de vídeos selecionados.",
+        feat4Title: "👑 Modo VIP Sem Anúncios",
+        feat4Desc: "Assista de graça ou ative um código VIP para liberar reprodução instantânea sem pausas.",
+        tutTitle: "Como Instalar na Sua TV Box ou Fire TV",
+        step1Title: "Baixe o App Downloader",
+        step1Desc: "Abra a Play Store ou Amazon Appstore na sua TV e instale o aplicativo gratuito <strong>Downloader by AFTVnews</strong>.",
+        step2Title: "Digite o Código Oficial",
+        step2Desc: `Abra o Downloader, clique no campo de endereço/código, digite <strong>${DOWNLOADER_CODE}</strong> e aperte <strong>Go</strong>.`,
+        step3Title: "Instale e Aproveite",
+        step3Desc: "Aguarde o download concluir, clique em <strong>Instalar</strong> (permita fontes desconhecidas se solicitado) e abra o AdultTV.",
+        footerText: "AdultTV © 2026 • Todos os direitos reservados. Conteúdo destinado exclusivamente a maiores de 18 anos.",
+        toastCopied: "Código copiado para a área de transferência!"
+      },
+      en: {
+        htmlLang: "en",
+        pageTitle: "AdultTV • Official Streaming for TV Box & Android",
+        versionTag: "Version 2.0 • Android TV, Fire Stick, Phones & TV Box",
+        heroPill: "⚡ Lightweight, Fast & Auto-Updated",
+        heroTitle: "The Best Adult Entertainment on your <strong>TV Box & Phone</strong>",
+        heroDesc: "Interface optimized for remote control (D-Pad) and touch screens. Real-time updated catalog, exclusive content, and instant HD playback.",
+        galleryTitle: "📸 App Interface",
+        revealBtn: "👁️ Reveal Preview (+18)",
+        hideBtn: "🙈 Hide Preview (+18)",
+        shot1Badge: "TV Box & Mobile",
+        shot1Title: "Full Catalog",
+        shot1Desc: "Fast browsing by categories",
+        shot2Badge: "Updated",
+        shot2Title: "Exclusive Content",
+        shot2Desc: "New videos added daily",
+        shot3Badge: "Fast Player",
+        shot3Title: "HD Playback",
+        shot3Desc: "Supports D-Pad remote & touch controls",
+        dlBoxTitle: "📺 Install on TV Box / Fire TV",
+        dlBoxDesc: "Open the <strong>Downloader</strong> app (AFTVnews) and enter the official code below:",
+        btnCopy: "📋 Copy Downloader Code",
+        dlApkTitle: "📱 Direct Download (APK)",
+        dlApkDesc: "Ideal for installing directly on Android phones or via your TV Box web browser:",
+        btnApk: "⬇️ Download Official App (.APK)",
+        apkCompat: "Compatible with Android 7.0 or higher",
+        feat1Title: "🚀 Ultra Lightweight",
+        feat1Desc: "Natively built to run smoothly even on TV Boxes with 1GB or 2GB of RAM.",
+        feat2Title: "🎮 Full Remote Control",
+        feat2Desc: "Navigation 100% tailored for TV Box, Mi Stick, and Fire TV remotes.",
+        feat3Title: "🔥 Exclusive Content",
+        feat3Desc: "Dozens of sources updated daily plus an exclusive area with curated videos.",
+        feat4Title: "👑 Ad-Free VIP Mode",
+        feat4Desc: "Watch for free or activate a VIP code for instant, uninterrupted playback.",
+        tutTitle: "How to Install on Your TV Box or Fire TV",
+        step1Title: "Get the Downloader App",
+        step1Desc: "Open the Play Store or Amazon Appstore on your TV and install the free app <strong>Downloader by AFTVnews</strong>.",
+        step2Title: "Enter the Official Code",
+        step2Desc: `Open Downloader, select the URL/code field, type <strong>${DOWNLOADER_CODE}</strong> and press <strong>Go</strong>.`,
+        step3Title: "Install & Enjoy",
+        step3Desc: "Wait for the download to finish, click <strong>Install</strong> (allow unknown sources if prompted) and launch AdultTV.",
+        footerText: "AdultTV © 2026 • All rights reserved. Content strictly intended for adults aged 18 and over.",
+        toastCopied: "Code copied to clipboard!"
+      },
+      es: {
+        htmlLang: "es",
+        pageTitle: "AdultTV • Streaming Oficial para TV Box y Android",
+        versionTag: "Versión 2.0 • Android TV, Fire Stick, Móviles y TV Box",
+        heroPill: "⚡ Ligero, Rápido y Actualizado Automáticamente",
+        heroTitle: "Lo Mejor del Entretenimiento Adulto en tu <strong>TV Box y Móvil</strong>",
+        heroDesc: "Interfaz optimizada para control remoto (D-Pad) y pantallas táctiles. Catálogo actualizado en tiempo real, contenido exclusivo y reproducción instantánea en HD.",
+        galleryTitle: "📸 Interfaz de la Aplicación",
+        revealBtn: "👁️ Mostrar Vista Previa (+18)",
+        hideBtn: "🙈 Ocultar Vista Previa (+18)",
+        shot1Badge: "TV Box y Móvil",
+        shot1Title: "Catálogo Completo",
+        shot1Desc: "Navegación rápida por categorías",
+        shot2Badge: "Actualizado",
+        shot2Title: "Contenido Exclusivo",
+        shot2Desc: "Nuevos videos agregados diariamente",
+        shot3Badge: "Reproductor Rápido",
+        shot3Title: "Reproducción en HD",
+        shot3Desc: "Compatible con control D-Pad y táctil",
+        dlBoxTitle: "📺 Instalar en TV Box / Fire TV",
+        dlBoxDesc: "Usa la aplicación <strong>Downloader</strong> (AFTVnews) e ingresa el código oficial:",
+        btnCopy: "📋 Copiar Código Downloader",
+        dlApkTitle: "📱 Descarga Directa (APK)",
+        dlApkDesc: "Ideal para instalar directamente en tu celular Android o desde el navegador de tu TV Box:",
+        btnApk: "⬇️ Descargar App Oficial (.APK)",
+        apkCompat: "Compatible con Android 7.0 o superior",
+        feat1Title: "🚀 Ultra Ligero",
+        feat1Desc: "Desarrollado de forma nativa para funcionar fluido incluso en TV Box con 1GB o 2GB de RAM.",
+        feat2Title: "🎮 Control Total",
+        feat2Desc: "Navegación 100% adaptada para el control remoto de TV Box, Mi Stick y Fire TV.",
+        feat3Title: "🔥 Contenido Exclusivo",
+        feat3Desc: "Decenas de fuentes actualizadas a diario y sección exclusiva de videos seleccionados.",
+        feat4Title: "👑 Modo VIP Sin Anuncios",
+        feat4Desc: "Mira gratis o activa un código VIP para disfrutar de reproducción instantánea sin pausas.",
+        tutTitle: "Cómo Instalar en Tu TV Box o Fire TV",
+        step1Title: "Descarga la App Downloader",
+        step1Desc: "Abre la Play Store o Amazon Appstore en tu TV e instala la app gratuita <strong>Downloader by AFTVnews</strong>.",
+        step2Title: "Ingresa el Código Oficial",
+        step2Desc: `Abre Downloader, haz clic en el campo de dirección/código, escribe <strong>${DOWNLOADER_CODE}</strong> y pulsa <strong>Go</strong>.`,
+        step3Title: "Instala y Disfruta",
+        step3Desc: "Espera a que termine la descarga, pulsa <strong>Instalar</strong> (permite orígenes desconocidos si lo pide) y abre AdultTV.",
+        footerText: "AdultTV © 2026 • Todos los derechos reservados. Contenido destinado exclusivamente a mayores de 18 años.",
+        toastCopied: "¡Código copiado al portapapeles!"
+      }
+    };
+
+    let idiomaAtual = "pt";
+
     document.getElementById("btnDownloadApk").href = APK_URL;
     document.getElementById("downloaderCode").innerText = DOWNLOADER_CODE;
-    document.getElementById("stepCode").innerText = DOWNLOADER_CODE;
-    document.getElementById("versionTag").innerText = VERSAO;
-
     document.getElementById("imgPrint1").src = IMAGENS_APP[0];
     document.getElementById("imgPrint2").src = IMAGENS_APP[1];
     document.getElementById("imgPrint3").src = IMAGENS_APP[2];
 
-    function alternarDesfoque() {
+    function atualizarBotaoBlur() {
       const grid = document.getElementById("screenshotsGrid");
       const btn = document.getElementById("btnToggleBlur");
-      const estaBorrado = grid.classList.toggle("blurred");
-      btn.innerText = estaBorrado ? "👁️ Revelar Prévia (+18)" : "🙈 Ocultar Prévia (+18)";
+      const estaBorrado = grid.classList.contains("blurred");
+      const t = TRADUCOES[idiomaAtual];
+      btn.innerText = estaBorrado ? t.revealBtn : t.hideBtn;
+    }
+
+    function alternarDesfoque() {
+      const grid = document.getElementById("screenshotsGrid");
+      grid.classList.toggle("blurred");
+      atualizarBotaoBlur();
+    }
+
+    function mudarIdioma(lang) {
+      if (!TRADUCOES[lang]) lang = "pt";
+      idiomaAtual = lang;
+      localStorage.setItem("adulttv_lang", lang);
+      document.getElementById("langSelect").value = lang;
+
+      const t = TRADUCOES[lang];
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.pageTitle;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.innerHTML = t[key];
+      });
+
+      document.getElementById("step2Desc").innerHTML = t.step2Desc;
+      document.getElementById("toast").innerText = t.toastCopied;
+      atualizarBotaoBlur();
     }
 
     function copiarCodigo() {
@@ -588,6 +779,19 @@
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 2500);
     }
+
+    // Detecta idioma salvo ou idioma automático do navegador
+    (function iniciarIdioma() {
+      const salvo = localStorage.getItem("adulttv_lang");
+      if (salvo && TRADUCOES[salvo]) {
+        mudarIdioma(salvo);
+        return;
+      }
+      const navLang = (navigator.language || "pt").toLowerCase();
+      if (navLang.startsWith("es")) mudarIdioma("es");
+      else if (navLang.startsWith("en")) mudarIdioma("en");
+      else mudarIdioma("pt");
+    })();
   </script>
 </body>
 </html>
