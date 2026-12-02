@@ -83,7 +83,7 @@
     /* Hero */
     .hero {
       text-align: center;
-      padding: 60px 0 40px;
+      padding: 60px 0 20px;
     }
 
     .hero-pill {
@@ -116,6 +116,20 @@
       font-size: 1.1rem;
       max-width: 640px;
       margin: 0 auto 36px;
+    }
+
+    /* Imagem do App (Nova Seção) */
+    .app-preview {
+      text-align: center;
+      margin: 30px 0 50px;
+    }
+
+    .preview-image {
+      max-width: 100%;
+      height: auto;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 40px rgba(225, 29, 72, 0.15);
+      border: 1px solid var(--border);
     }
 
     /* Download Cards Grid */
@@ -324,7 +338,7 @@
         Adult<span>TV</span>
         <span class="badge-18">+18</span>
       </div>
-      <div class="version-tag" id="versionTag">Versão 1.0 • Android & TV Box</div>
+      <div class="version-tag" id="versionTag">Versão 2.0 • Android TV, Fire Stick, Celulares & TV Box</div>
     </header>
 
     <section class="hero">
@@ -332,13 +346,18 @@
       <h1>O Melhor do Entretenimento Adulto na sua <strong>TV Box e Celular</strong></h1>
       <p>Interface otimizada para controle remoto (D-Pad) e telas touch. Catálogo atualizado em tempo real, conteúdo exclusivo e reprodução instantânea em HD.</p>
 
+      <!-- Preview de interface (Censurada para conformidade) -->
+      <div class="app-preview">
+        <img src="https://raw.githubusercontent.com/danrleyzeroum/autoupdt/main/mockup_preview.png" class="preview-image" alt="AdultTV em Smart TV e Smartphone" id="appMockup" />
+      </div>
+
       <div class="download-grid">
         <!-- Card 1: Downloader TV Box -->
         <div class="dl-card featured">
           <h2>📺 Instalar na TV Box / Fire TV</h2>
           <p>Use o aplicativo <strong>Downloader</strong> (AFTVnews) e digite o código oficial abaixo:</p>
           <div class="code-box">
-            <span class="code-number" id="downloaderCode">000000</span>
+            <span class="code-number" id="downloaderCode">6401956</span>
           </div>
           <button class="btn btn-secondary" onclick="copiarCodigo()">📋 Copiar Código Downloader</button>
         </div>
@@ -385,7 +404,7 @@
         <div class="step">
           <div class="step-num">2</div>
           <h4>Digite o Código Oficial</h4>
-          <p>Abra o Downloader, clique no campo de endereço/código, digite <strong id="stepCode">000000</strong> e aperte <strong>Go</strong>.</p>
+          <p>Abra o Downloader, clique no campo de endereço/código, digite <strong id="stepCode">6401956</strong> e aperte <strong>Go</strong>.</p>
         </div>
         <div class="step">
           <div class="step-num">3</div>
@@ -403,18 +422,19 @@
   <div class="toast" id="toast">Código copiado para a área de transferência!</div>
 
   <script>
-    // ========================================================
-    // CONFIGURE AQUI OS SEUS DADOS REAIS ANTES DE PUBLICAR:
-    // ========================================================
+    // Configurações
     const APK_URL = "https://github.com/danrleyzeroum/autoupdt/releases/download/2.0.0/app-release.apk";
-    const DOWNLOADER_CODE = "6401956"; // <-- COLOQUE O CÓDIGO GERADO NO go.aftvnews.com
+    const DOWNLOADER_CODE = "6401956";
     const VERSAO = "Versão 2.0 • Android TV, Fire Stick, Celulares & TV Box";
-    // ========================================================
 
     document.getElementById("btnDownloadApk").href = APK_URL;
     document.getElementById("downloaderCode").innerText = DOWNLOADER_CODE;
     document.getElementById("stepCode").innerText = DOWNLOADER_CODE;
     document.getElementById("versionTag").innerText = VERSAO;
+
+    // Se preferir, pode enviar "mockup_preview.png" para a raiz do seu repositório no GitHub
+    // e o src "https://raw.githubusercontent.com/danrleyzeroum/autoupdt/main/mockup_preview.png" 
+    // ou "mockup_preview.png" local funcionará perfeitamente.
 
     function copiarCodigo() {
       navigator.clipboard.writeText(DOWNLOADER_CODE);
