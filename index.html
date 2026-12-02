@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdultTV • Streaming Oficial para TV Box & Android</title>
+  <meta name="description" content="Baixe o aplicativo oficial AdultTV para TV Box, Fire TV Stick e Celular Android. Instalação rápida via Downloader ou APK direto." />
+  <style>
+    :root {
+      --bg: #090a0f;
+      --surface: #12151f;
+      --surface-light: #1a1f2e;
+      --border: rgba(255, 255, 255, 0.08);
+      --primary: #e11d48;
+      --primary-glow: rgba(225, 29, 72, 0.45);
+      --gold: #f59e0b;
+      --green: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, #1e0b14 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .badge-18 {
+      background: rgba(225, 29, 72, 0.15);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .version-tag {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 60px 0 40px;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 strong {
+      background: linear-gradient(90deg, #ff2e63, #e11d48);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+
+    /* Download Cards Grid */
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dl-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(225, 29, 72, 0.5);
+    }
+
+    .dl-card.featured {
+      border: 1px solid rgba(225, 29, 72, 0.6);
+      box-shadow: 0 12px 40px -15px var(--primary-glow);
+    }
+
+    .dl-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .dl-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .code-box {
+      background: var(--bg);
+      border: 2px dashed rgba(245, 158, 11, 0.5);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .code-number {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 22px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f43f5e, #be123c);
+      color: #fff;
+      box-shadow: 0 8px 25px -6px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-secondary {
+      background: var(--surface-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #252b3d;
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+
+    .feat {
+      background: rgba(18, 21, 31, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .feat h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .feat p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Tutorial Section */
+    .tutorial {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 60px;
+    }
+
+    .tutorial h2 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .step {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .step-num {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .step h4 {
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .step p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--green);
+      color: #052e16;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 99px;
+      transition: transform 0.3s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        Adult<span>TV</span>
+        <span class="badge-18">+18</span>
+      </div>
+      <div class="version-tag" id="versionTag">Versão 1.0 • Android & TV Box</div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-pill">⚡ Leve, Rápido e Atualizado Automaticamente</div>
+      <h1>O Melhor do Entretenimento Adulto na sua <strong>TV Box e Celular</strong></h1>
+      <p>Interface otimizada para controle remoto (D-Pad) e telas touch. Catálogo atualizado em tempo real, conteúdo exclusivo e reprodução instantânea em HD.</p>
+
+      <div class="download-grid">
+        <!-- Card 1: Downloader TV Box -->
+        <div class="dl-card featured">
+          <h2>📺 Instalar na TV Box / Fire TV</h2>
+          <p>Use o aplicativo <strong>Downloader</strong> (AFTVnews) e digite o código oficial abaixo:</p>
+          <div class="code-box">
+            <span class="code-number" id="downloaderCode">000000</span>
+          </div>
+          <button class="btn btn-secondary" onclick="copiarCodigo()">📋 Copiar Código Downloader</button>
+        </div>
+
+        <!-- Card 2: Download Direto APK -->
+        <div class="dl-card">
+          <h2>📱 Download Direto (APK)</h2>
+          <p>Ideal para instalar diretamente no celular Android ou baixar pelo navegador da TV Box:</p>
+          <div style="margin: 22px 0;">
+            <a id="btnDownloadApk" href="#" class="btn btn-primary">⬇️ Baixar App Oficial (.APK)</a>
+          </div>
+          <small style="color: var(--muted);">Compatível com Android 7.0 ou superior</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feat">
+        <h3>🚀 Ultra Leve</h3>
+        <p>Desenvolvido nativamente para rodar liso até em TV Boxes com 1GB ou 2GB de RAM.</p>
+      </div>
+      <div class="feat">
+        <h3>🎮 Controle Total</h3>
+        <p>Navegação 100% adaptada para controle remoto de TV Box, Mi Stick e Fire TV.</p>
+      </div>
+      <div class="feat">
+        <h3>🔥 Conteúdo Exclusivo</h3>
+        <p>Dezenas de fontes atualizadas diariamente e área exclusiva de vídeos selecionados.</p>
+      </div>
+      <div class="feat">
+        <h3>👑 Modo VIP Sem Anúncios</h3>
+        <p>Assista de graça ou ative um código VIP para liberar reprodução instantânea sem pausas.</p>
+      </div>
+    </section>
+
+    <section class="tutorial">
+      <h2>Como Instalar na Sua TV Box ou Fire TV</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Baixe o App Downloader</h4>
+          <p>Abra a Play Store ou Amazon Appstore na sua TV e instale o aplicativo gratuito <strong>Downloader by AFTVnews</strong>.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Digite o Código Oficial</h4>
+          <p>Abra o Downloader, clique no campo de endereço/código, digite <strong id="stepCode">000000</strong> e aperte <strong>Go</strong>.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Instale e Aproveite</h4>
+          <p>Aguarde o download concluir, clique em <strong>Instalar</strong> (permita fontes desconhecidas se solicitado) e abra o AdultTV.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>AdultTV © 2026 • Todos os direitos reservados. Conteúdo destinado exclusivamente a maiores de 18 anos.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Código copiado para a área de transferência!</div>
+
+  <script>
+    // ========================================================
+    // CONFIGURE AQUI OS SEUS DADOS REAIS ANTES DE PUBLICAR:
+    // ========================================================
+    const APK_URL = "https://github.com/SEU_USUARIO/SEU_REPOSITORIO/releases/latest/download/app-release.apk";
+    const DOWNLOADER_CODE = "6401956"; // <-- COLOQUE O CÓDIGO GERADO NO go.aftvnews.com
+    const VERSAO = "Versão 1.9 • Android TV, Fire Stick, Celulares & TV Box";
+    // ========================================================
+
+    document.getElementById("btnDownloadApk").href = APK_URL;
+    document.getElementById("downloaderCode").innerText = DOWNLOADER_CODE;
+    document.getElementById("stepCode").innerText = DOWNLOADER_CODE;
+    document.getElementById("versionTag").innerText = VERSAO;
+
+    function copiarCodigo() {
+      navigator.clipboard.writeText(DOWNLOADER_CODE);
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+  </script>
+</body>
+</html>
